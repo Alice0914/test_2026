@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer One: Unified AI Comms &amp; Intelligent Campaign Decisioning</title>
+<style>
+:root{--ink:#20252e;--muted:#596579;--line:#d8dee8;--bg:#f3f5f8;--blue:#245e9d;--blue-bg:#f0f6fd;--purple:#6844a3;--purple-bg:#f7f3fc;--green:#167254;--green-bg:#eff9f4;--amber:#946212;--amber-bg:#fff9ed;--red:#b82a39}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.45;font-size:15px}
+.page{max-width:1320px;margin:auto;padding:36px 28px 48px}
+header{border-top:5px solid var(--red);padding:22px 0 24px;border-bottom:1px solid var(--line);margin-bottom:24px}
+h1{font-size:clamp(24px,3.3vw,40px);letter-spacing:-.035em;line-height:1.12;margin:0 0 10px;font-weight:750;max-width:1000px}
+header p{font-size:16px;color:var(--muted);margin:0;max-width:900px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:22px;align-items:start}
+.flow{min-width:0}
+.layer,.support-panel,.external{border:1px solid var(--line);border-radius:14px;background:white;padding:20px;box-shadow:0 2px 6px #20252e08}
+.layer h2,.support-panel h2,.external h2{margin:0 0 12px;font-size:19px;letter-spacing:-.02em;line-height:1.25}
+.layer.blue{background:var(--blue-bg);border-color:#b4cce6}
+.layer.blue h2{color:var(--blue)}
+.layer.purple{background:var(--purple-bg);border-color:#ccbde4}
+.layer.purple h2{color:var(--purple)}
+.sub{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
+.note{padding:11px 13px;background:#fff;border:1px solid #c9d9ed;border-left:4px solid var(--blue);border-radius:7px;color:#3f526b;font-size:13px;margin:0 0 15px}
+.cards{display:grid;gap:10px}
+.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile,.module,.step{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px}
+.tile{text-align:center}
+.tile strong,.step strong,.module strong{display:block;font-size:14px;line-height:1.35}
+.tile .sub,.step .sub,.module .sub{margin-top:4px}
+.model{border-color:#a9c5e7;text-align:center;padding:15px}
+.model strong{font-size:16px}
+.module{margin:0}
+.connector{height:28px;display:flex;align-items:center;justify-content:center;color:#8b97aa}
+.connector:before{content:"";width:1px;height:13px;background:currentColor;position:absolute;transform:translateY(-5px)}
+.connector:after{content:"";height:8px;width:8px;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(3px) rotate(45deg)}
+.miniconnector{height:21px}
+.group-label{font-size:12px;color:var(--muted);font-weight:650;margin:5px 0 8px}
+.affinity{background:#e3edf9;border-color:#abc6e2;text-align:center;padding:15px}
+.affinity strong{font-size:16px;color:var(--blue)}
+.output{background:white;border:1.5px solid #86a9d0;border-radius:10px;padding:14px}
+.output.final{border-color:#83bea8;background:var(--green-bg)}
+.output-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.output-bar strong{font-size:15px}
+.output-bar .sub{margin-top:4px}
+.output-btn{appearance:none;background:#fff;border:1px solid var(--blue);border-radius:7px;padding:9px 13px;color:var(--blue);font-weight:650;cursor:pointer;white-space:nowrap;font:inherit;font-size:13px}
+.output-btn:hover{background:#e8f1fd}
+.output-btn:focus-visible{outline:3px solid #91b9eb;outline-offset:2px}
+.output.final .output-btn{color:var(--green);border-color:var(--green)}
+.output.final .output-btn:hover{background:#dff3e9}
+.example{margin-top:14px}
+.example p{margin:0 0 8px;font-size:12px;color:var(--muted)}
+pre{background:#222d3b;color:#edf3f9;font:12px/1.6 Consolas,"SFMono-Regular",monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;padding:14px;margin:0;overflow:auto;max-height:540px}
+.step{text-align:center;border-color:#dcd2ed;padding:14px}
+.step strong{font-size:15px;color:#392658}
+.step .question{font-size:14px;color:#4a3e5b;margin:4px 0}
+.step .sub{font-size:13px}
+.step.friction{background:#fff9ed;border-color:#e4cb99}
+.step.friction strong{color:var(--amber)}
+.product{background:#fff;border:1.5px solid #afc2df;border-radius:9px;padding:14px;text-align:center}
+.product strong{font-size:15px;display:block;color:var(--blue)}
+.product .only{display:inline-block;font-size:12px;line-height:1.3;font-weight:700;text-transform:uppercase;color:var(--blue);background:#e5f0fd;border-radius:5px;padding:5px 9px;margin-bottom:7px;letter-spacing:.02em}
+.product .source{font-size:13px;color:#465d78;font-weight:600;margin:7px 0}
+.product .sub{margin-top:5px}
+.comms .cards{margin-top:12px}
+.comms .tile{padding:10px}
+.comms .tile strong{font-size:13px}
+.comms .tile .sub{font-size:12px}
+.external{border-style:dashed;background:#fff}
+.external h2{font-size:16px}
+.external-flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:#455264;margin:10px 0}
+.external-flow span{background:#f0f3f7;border-radius:6px;padding:6px 11px;font-weight:650}
+.support{border-left:2px dashed #bcc5d1;padding-left:16px;display:flex;flex-direction:column;gap:16px}
+.support-intro{margin:0;padding:3px 2px 0;font-size:13px;color:var(--muted)}
+.support-intro strong{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
+.support-panel{padding:17px}
+.support-panel.green{background:var(--green-bg);border-color:#b6dacb}
+.support-panel.green h2{color:var(--green)}
+.support-panel.amber{background:var(--amber-bg);border-color:#ead6ad}
+.support-panel.amber h2{color:var(--amber)}
+.support-panel .sub{margin-bottom:12px}
+.support-panel ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.support-panel li{background:#fff;border:1px solid #dce3e4;border-radius:7px;padding:9px 10px;font-size:13px;font-weight:550;line-height:1.35}
+.feedback{padding:12px 2px 4px;text-align:center;color:var(--green);font-size:13px;font-weight:650}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.support{border-left:0;border-top:2px dashed #bcc5d1;padding:16px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.support-intro{grid-column:1/-1}.feedback{grid-column:1/-1}}
+@media(max-width:520px){.page{padding:18px 12px 30px}.layer,.external,.support-panel{padding:14px}.support{grid-template-columns:1fr}.cols3,.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.step,.module{padding:10px}.layer h2{font-size:18px}.output-bar{gap:10px}.output-btn{width:100%}.product{padding:12px}.output-bar strong{font-size:14px}}
+@media print{body{background:white;font-size:12px}.page{padding:0;max-width:none}.layout{grid-template-columns:2fr 1fr;gap:10px}.layer,.support-panel,.external{box-shadow:none;break-inside:avoid}.output-btn{display:none}.support{padding-left:10px}.connector{height:18px}header{margin-bottom:12px;padding:14px 0}h1{font-size:25px}.example[hidden]{display:none}}
+
+/* Parallel processing lanes and explicit merge / monitoring connections. */
+.page{max-width:1470px}
+.architecture{min-width:0}
+.entry-path{display:grid;grid-template-columns:1fr 1fr;gap:72px;text-align:center;padding:9px 24px;color:var(--muted);font-size:12px;font-weight:650}
+.entry-arrow{color:var(--blue)}
+.entry-caption{color:var(--purple)}
+.parallel-flow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);row-gap:40px;align-items:start;padding:0 22px}
+.left-lane{grid-column:1;min-width:0}
+.right-lane{grid-column:3;min-width:0}
+.left-lane,.right-lane,.validation{position:relative;z-index:1}
+.connection-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.validation{grid-column:1/-1}
+.support-panel.validation ul,.support-panel.pipeline ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.validation-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.validation-inputs span{border:1px dashed #bf964e;background:#fff7e6;border-radius:7px;padding:8px 10px;color:#754e10;font-size:12px;font-weight:650;text-align:center}
+.support-zone{margin:18px 22px 0}
+.handoff-label{font-size:12px;font-weight:650;color:var(--blue);margin:9px 0 0}
+.final-handoff{color:var(--green)}
+.ranking{border:2px solid #9ea9cd}
+.merge-inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0 5px}
+.merge-inputs span{background:#f0f6fd;border:1px solid #cad9ef;border-radius:6px;font-size:12px;color:#315b87;padding:7px 5px;line-height:1.3}
+.merge-inputs span:first-child{background:#f5effd;border-color:#ddd2ec;color:#69459b}
+@media(max-width:930px){
+  .parallel-flow{grid-template-columns:minmax(0,1fr);padding:0;gap:17px}
+  .left-lane,.right-lane,.validation{grid-column:1}
+  .connection-overlay{display:none}
+  .entry-path{grid-template-columns:1fr;gap:0;padding:9px 0}
+  .entry-caption{display:none}
+  .support-zone{margin:17px 0 0}
+  .support-panel.validation ul,.support-panel.pipeline ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .validation-inputs,.merge-inputs{grid-template-columns:1fr}
+  .support-panel.validation ul,.support-panel.pipeline ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+  .parallel-flow{grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr);padding:0 15px}
+  .left-lane{grid-column:1}.right-lane{grid-column:3}.validation{grid-column:1/-1}
+  .connection-overlay{display:block}
+  .support-zone{margin:14px 15px 0}
+}
+
+/* Keep the prediction handoff precisely horizontal by aligning both targets. */
+.align-link{position:relative;height:calc(21px + var(--align-extra,0px));align-items:flex-end}
+.align-link:before{position:absolute;top:0;bottom:9px;height:auto;width:1px;transform:none}
+.align-link:after{transform:translateY(-5px) rotate(45deg)}
+.support-panel.validation li{padding:12px 13px;line-height:1.4}
+.support-panel.validation li strong{display:block;font-size:14px}
+.validation-description{margin:5px 0 0;font-weight:400;color:var(--muted);font-size:12px;line-height:1.45}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+<h1>Customer One: Unified AI Comms &amp; Intelligent Campaign Decisioning</h1>
+<p>Proposed architecture for unified communication predictions, personalized campaign recommendations, and reliable model operations.</p>
+</header>
+
+<div class="architecture">
+<div class="parallel-flow" id="parallel-flow">
+  <svg id="connection-overlay" class="connection-overlay" aria-hidden="true">
+    <defs>
+      <marker id="arrowBlue" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" fill="#245e9d"/></marker>
+      <marker id="arrowAmber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" fill="#946212"/></marker>
+    </defs>
+    <path id="prediction-to-ranking" stroke="#245e9d" stroke-width="2.5" fill="none" marker-end="url(#arrowBlue)"/>
+    <path id="prediction-to-validation" stroke="#946212" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrowAmber)"/>
+    <path id="decision-to-validation" stroke="#946212" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrowAmber)"/>
+  </svg>
+  <div class="left-lane"><section class="layer" aria-labelledby="data-title">
+<h2 id="data-title">Data &amp; Feature Layer</h2>
+<div class="cards cols2">
+<div class="tile"><strong>Existing Model Inputs</strong><p class="sub">Current AI Comms features</p></div>
+<div class="tile"><strong>Customer State</strong><p class="sub">Profile · Digital behavior · Call transcripts · Friction</p></div>
+<div class="tile"><strong>IHQ Data</strong><p class="sub">Additional customer intelligence</p></div>
+<div class="tile"><strong>Campaign Data</strong><p class="sub">History · Click · Take · Conversion · Opt-out</p></div>
+</div>
+</section>
+<div class="connector" aria-hidden="true"></div>
+<section class="layer blue" aria-labelledby="intelligence-title">
+<h2 id="intelligence-title">1. Customer Intelligence Layer</h2>
+<p class="note">How we use and combine the models, and what the outputs look like, may change based on the results of experiments and tests.</p>
+<div class="module model"><strong>Unified Foundation Model</strong><p class="sub">Multi-task learning · Fine-tuning · Task-specific heads/adapters</p></div>
+<div class="connector miniconnector" aria-hidden="true"></div>
+<div class="cards cols3">
+<div class="tile"><strong>CTA</strong></div>
+<div class="tile"><strong>FREQ_OPT</strong></div>
+<div class="tile"><strong>TIME_SEEKERS</strong></div>
+<div class="tile"><strong>TP_EMAIL / TEXT</strong></div>
+<div class="tile"><strong>VEHICLE Response</strong></div>
+<div class="tile"><strong>VEHICLE_PRIMARY</strong></div>
+</div>
+<div class="connector miniconnector" aria-hidden="true"></div>
+<div class="module model"><strong>Tipping Point V3 Integration</strong><p class="sub">16 campaign categories · Campaign-specific response predictions</p></div>
+<div class="connector miniconnector" aria-hidden="true"></div>
+<div class="cards cols2">
+<div class="tile"><strong>Historical Affinity</strong><p class="sub">Past campaign responses from Campaign Data</p></div>
+<div class="tile"><strong>V3 Predicted Affinity</strong><p class="sub">Campaign response scores from the existing V3 model</p></div>
+</div>
+<div class="connector miniconnector" aria-hidden="true"></div>
+<div class="module affinity"><strong>Campaign Affinity Scoring Engine</strong><p class="sub">Ranks campaign categories by how likely each customer is to respond, using past responses, V3 predictions, or both. A separate new model is not required.</p></div>
+<div class="connector miniconnector align-link" id="prediction-align" aria-hidden="true"></div>
+<div class="output" id="unified-output">
+  <div class="output-bar">
+   <div><strong>Unified Account-Level Prediction Output</strong><p class="sub">Communication predictions and campaign affinity rankings</p></div>
+   <button class="output-btn" type="button" aria-expanded="false" aria-controls="prediction-example" data-target="prediction-example">View output example</button>
+  </div>
+  <p class="handoff-label">→ Feeds Campaign Ranking &amp; Prioritization</p>
+  <div class="example" id="prediction-example" hidden>
+    <p>Illustrative JSON. Four of the 16 campaign categories are shown; values and field definitions are subject to validation.</p>
+<pre id="prediction-json">{
+  "account_id": "A10001",
+  "model_version": "customer_one_v1.0",
+  "cta": {
+    "digital": 0.72,
+    "retail": 0.18,
+    "call": 0.10
+  },
+  "frequency_opt": {
+    "weekly_recommended_contacts": 4
+  },
+  "time_seekers": {
+    "preferred_day": "Friday",
+    "preferred_hour": 18,
+    "timezone": "America/New_York"
+  },
+  "tipping_point": {
+    "email_opt_out_probability": 0.12,
+    "text_opt_out_probability": 0.58
+  },
+  "vehicle_response": {
+    "email": 0.65,
+    "text": 0.51,
+    "push": 0.85
+  },
+  "vehicle_primary": "PUSH",
+  "campaign_affinity": [
+    {
+      "category": "VAAS",
+      "historical_score": 0.85,
+      "predicted_score": 0.93,
+      "affinity_score": 0.89,
+      "rank": 1
+    },
+    {
+      "category": "DEVICE_UPGRADE",
+      "historical_score": 0.80,
+      "predicted_score": 0.84,
+      "affinity_score": 0.82,
+      "rank": 2
+    },
+    {
+      "category": "PREMIUM_PLAN",
+      "affinity_score": 0.65,
+      "rank": 3
+    },
+    {
+      "category": "ACCESSORY",
+      "affinity_score": 0.42,
+      "rank": 4
+    }
+  ]
+}</pre>
+  </div>
+</div>
+</section></div>
+  <div class="right-lane">
+<section class="layer" aria-labelledby="decision-input-title">
+<h2 id="decision-input-title">Decision Input Data</h2>
+<div class="cards cols2">
+<div class="tile"><strong>Amplify Campaign Data</strong><p class="sub">Eligible campaign candidates · Business priority · Campaign rules</p></div>
+<div class="tile"><strong>ConvoIQ Data</strong><p class="sub">Active customer friction · Repeat contacts · Unresolved issues</p></div>
+<div class="tile" style="grid-column:1/-1"><strong>Recent Customer Contact Data</strong><p class="sub">Recent contacts · Contact history · Contact limits · Latest consent and existing reservations, where available</p></div>
+</div>
+</section>
+<div class="connector" aria-hidden="true"></div>
+<section class="layer purple" aria-labelledby="decision-title">
+<h2 id="decision-title">2. Recommendation &amp; Decision Engine</h2>
+<div class="step">
+<strong>Customer Contactability Assessment</strong>
+<p class="question">Which customers can we contact now?</p>
+<p class="sub">Check business contact policies, consent, channel availability, recent contacts and contact limits.</p>
+</div>
+<div class="connector miniconnector" aria-hidden="true"></div>
+<div class="step friction">
+<strong>Customer Friction Suppression</strong>
+<p class="question">Should we pause marketing for this customer?</p>
+<p class="sub">Temporarily suppress marketing when customers have active unresolved issues or significant service friction.</p>
+</div>
+<div class="connector miniconnector" aria-hidden="true"></div>
+<div class="step">
+<strong>Campaign Eligibility Filtering</strong>
+<p class="question">Which campaigns is this customer eligible for?</p>
+<p class="sub">Apply campaign-specific rules, product or plan eligibility and allowed communication channels.</p>
+</div>
+<div class="connector miniconnector" aria-hidden="true"></div>
+<div class="product">
+<span class="only">Product-related campaigns only</span>
+<strong>Product-Specific Recommendation</strong>
+<p class="source">External Device / Product Propensity</p>
+<p class="sub">Use the existing product propensity scores to recommend relevant products for eligible product campaigns. Skip this step for other campaigns.</p>
+</div>
+<div class="connector miniconnector align-link" id="ranking-align" aria-hidden="true"></div>
+<div class="step ranking" id="campaign-ranking">
+<strong>Campaign Ranking &amp; Prioritization</strong>
+<div class="merge-inputs"><span>Eligible campaign and product results</span><span>Unified Account-Level Prediction Output</span></div>
+<p class="question">Which campaign should we recommend first, based on business priorities and each customer's campaign preferences?</p>
+<p class="sub">Combine the results from the preceding decision steps with the unified prediction output, including customer affinity and business priorities.</p>
+</div>
+<div class="connector miniconnector" aria-hidden="true"></div>
+<div class="step comms">
+<strong>Personalized Communication Recommendation</strong>
+<p class="question">How, when and how often should we contact this customer?</p>
+<div class="cards cols4">
+<div class="tile"><strong>Vehicle</strong><p class="sub">Email / Text / Push</p></div>
+<div class="tile"><strong>CTA</strong><p class="sub">Digital / Retail / Call</p></div>
+<div class="tile"><strong>Time</strong><p class="sub">Best eligible day &amp; time</p></div>
+<div class="tile"><strong>Frequency</strong><p class="sub">Remaining contact allowance</p></div>
+</div>
+</div>
+<div class="connector miniconnector" aria-hidden="true"></div>
+<div class="output final" id="final-output">
+  <div class="output-bar">
+   <div><strong>Final Communication Recommendation</strong><p class="sub">Contact / Defer / No Contact · Recommended campaign, product, vehicle, CTA, time and frequency</p></div>
+   <button class="output-btn" type="button" aria-expanded="false" aria-controls="decision-example" data-target="decision-example">View output example</button>
+  </div>
+  <p class="handoff-label final-handoff">→ Feeds Enterprise Campaign Orchestration and validation</p>
+  <div class="example" id="decision-example" hidden>
+    <p>Illustrative recommendation for the same account. Final assignment and send-time checks are performed by enterprise orchestration.</p>
+<pre id="decision-json">{
+  "account_id": "A10001",
+  "decision_id": "DEC001",
+  "prediction_model_version": "customer_one_v1.0",
+  "decision": "CONTACT",
+  "recommended_campaign": {
+    "campaign_id": "VAAS_01",
+    "category": "VAAS",
+    "business_priority": 1,
+    "customer_affinity_score": 0.89,
+    "recommended_rank": 1
+  },
+  "product_recommendation": {
+    "product_id": "VAAS_PRODUCT_01",
+    "product_propensity": 0.78,
+    "source": "external_product_propensity"
+  },
+  "communication": {
+    "vehicle": "PUSH",
+    "cta": "DIGITAL",
+    "send_day": "Friday",
+    "send_hour": 18,
+    "timezone": "America/New_York",
+    "weekly_contact_limit": 4,
+    "contacts_in_last_7_days": 3,
+    "remaining_contact_slots": 1
+  },
+  "checks": {
+    "contactability_pass": true,
+    "active_friction": false,
+    "campaign_eligibility_pass": true,
+    "vehicle_eligibility_pass": true,
+    "frequency_cap_pass": true
+  },
+  "decision_reasons": [
+    "HIGH_CAMPAIGN_AFFINITY",
+    "BUSINESS_PRIORITY",
+    "RELEVANT_PRODUCT",
+    "ELIGIBLE_PREFERRED_VEHICLE"
+  ],
+  "other_campaign_candidates": [
+    {
+      "category": "DEVICE_UPGRADE",
+      "recommendation": "DEFER"
+    }
+  ],
+  "assignment_status": "RECOMMENDED_NOT_RESERVED",
+  "requires_send_time_revalidation": true
+}</pre>
+  </div>
+</div>
+</section>
+    <div class="connector" aria-hidden="true"></div>
+    <section class="external" aria-labelledby="external-title">
+<h2 id="external-title">External Integration — Enterprise Campaign Orchestration</h2>
+<div class="external-flow"><span>Amplify</span> → <span>GrowthLoop</span> → <span>Central Outbound System</span></div>
+<p class="sub">Final assignment · Cross-pod deduplication · Customer reservation · Scheduling · Delivery · Outcome feedback</p>
+</section>
+  </div>
+  <section class="support-panel amber validation" id="validation-layer">
+<h2>3. Validation &amp; Monitoring Framework</h2>
+<p class="sub">Receives the results from both processing layers to validate individual model performance and detect prediction or decision anomalies.</p><div class="validation-inputs"><span>← Unified Account-Level Prediction Output</span><span>← Final Communication Recommendation</span></div>
+<ul>
+<li><strong>Data Validation</strong><p class="validation-description">Checks for missing, invalid, or outdated input data.</p></li>
+<li><strong>Model Performance Drift Detection</strong><p class="validation-description">Detects declines in model performance over time in production.</p></li>
+<li><strong>Negative Transfer Detection</strong><p class="validation-description">Flags when improving one task may reduce another task’s performance.</p></li>
+<li><strong>Campaign Ranking Evaluation</strong><p class="validation-description">Compares campaign rankings with observed customer responses.</p></li>
+<li><strong>Prediction Anomaly Detection</strong><p class="validation-description">Flags unusual score patterns or sudden changes in predictions.</p></li>
+<li><strong>Decision Policy Validation</strong><p class="validation-description">Checks eligibility, consent, campaign priority and contact limits.</p></li>
+<li><strong>Kibana Alerts</strong><p class="validation-description">Notifies the team when monitoring metrics exceed defined thresholds.</p></li>
+
+</ul>
+</section>
+</div>
+
+<div class="feedback">↺ Closed-loop campaign feedback to Data &amp; Feature Layer</div>
+</div>
+
+</main>
+<script>
+document.querySelectorAll('[data-target]').forEach(function(button) {
+  const panel = document.getElementById(button.dataset.target);
+  button.addEventListener('click', function() {
+    const open = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!open));
+    panel.hidden = open;
+    button.textContent = open ? 'View output example' : 'Hide output example';
+  });
+});
+
+function drawConnections() {
+  const container = document.getElementById('parallel-flow');
+  const svg = document.getElementById('connection-overlay');
+  const predictionLink=document.getElementById('prediction-align');
+  const rankingLink=document.getElementById('ranking-align');
+  if (!container || !svg || !predictionLink || !rankingLink) return;
+  function setExtra(link, value) {
+    const current=parseFloat(link.style.getPropertyValue('--align-extra')) || 0;
+    if (Math.abs(current-value)>0.1) link.style.setProperty('--align-extra',value+'px');
+  }
+  if (getComputedStyle(svg).display === 'none') {
+    setExtra(predictionLink,0);
+    setExtra(rankingLink,0);
+    return;
+  }
+  function anchorMid(id) {
+    const target=document.getElementById(id);
+    const rect=(target.querySelector('.output-bar') || target).getBoundingClientRect();
+    return (rect.top+rect.bottom)/2;
+  }
+  function baseMid(id, link) {
+    return anchorMid(id)-(parseFloat(link.style.getPropertyValue('--align-extra')) || 0);
+  }
+  const delta=baseMid('campaign-ranking',rankingLink)-baseMid('unified-output',predictionLink);
+  setExtra(predictionLink,Math.max(0,delta));
+  setExtra(rankingLink,Math.max(0,-delta));
+  const c=container.getBoundingClientRect();
+  if (!c.width || !c.height) return;
+  svg.setAttribute('viewBox', '0 0 '+c.width+' '+c.height);
+  function bounds(id) {
+    const target=document.getElementById(id);
+    const rect=target.getBoundingClientRect();
+    const anchor=target.querySelector('.output-bar') || target;
+    const a=anchor.getBoundingClientRect();
+    return {left:rect.left-c.left,right:rect.right-c.left,top:rect.top-c.top,bottom:rect.bottom-c.top,mid:(a.top+a.bottom)/2-c.top};
+  }
+  const prediction=bounds('unified-output'), ranking=bounds('campaign-ranking');
+  const decision=bounds('final-output'), validation=bounds('validation-layer');
+  document.getElementById('prediction-to-ranking').setAttribute('d',
+      'M '+prediction.right+' '+prediction.mid+' H '+(ranking.left-2));
+  const y=validation.top-18;
+  const entryLeft=validation.left+Math.min(80,(validation.right-validation.left)/4);
+  const entryRight=validation.right-Math.min(80,(validation.right-validation.left)/4);
+  document.getElementById('prediction-to-validation').setAttribute('d',
+      'M '+prediction.left+' '+prediction.mid+' H 9 V '+y+' H '+entryLeft+' V '+(validation.top-2));
+  document.getElementById('decision-to-validation').setAttribute('d',
+      'M '+decision.right+' '+decision.mid+' H '+(c.width-9)+' V '+y+' H '+entryRight+' V '+(validation.top-2));
+}
+window.addEventListener('resize', drawConnections);
+window.addEventListener('load', drawConnections);
+if ('ResizeObserver' in window) {
+  const observer=new ResizeObserver(drawConnections);
+  ['parallel-flow','unified-output','campaign-ranking','final-output','validation-layer'].forEach(id=>observer.observe(document.getElementById(id)));
+}
+document.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>requestAnimationFrame(drawConnections)));
+drawConnections();
+</script>
+</body>
+</html>
